@@ -8,9 +8,9 @@ import defaultMdxComponents from 'fumadocs-ui/mdx'
 import * as icons from 'lucide-react'
 import type { MDXComponents } from 'mdx/types'
 import type { ComponentProps, FC } from 'react'
-import { APIPage } from '@/components/api-page'
 import { Update, Updates } from '@/components/fumadocs/updates'
 import { Mermaid } from '@/components/mdx/mermaid'
+import { AgentInstallNotice, AgentLogo } from '@/components/agent-install'
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -26,21 +26,11 @@ export function getMDXComponents(components?: MDXComponents) {
     TypeTable,
     Callout,
     blockquote: Callout as unknown as FC<ComponentProps<'blockquote'>>,
-    APIPage,
     Banner,
+    AgentLogo,
+    AgentInstallNotice,
     ...components,
   } satisfies MDXComponents
-}
-
-declare module 'mdx/types.js' {
-  // Augment the MDX types to make it understand React.
-  // biome-ignore lint/style/noNamespace: required for MDX
-  namespace JSX {
-    type Element = React.JSX.Element
-    type ElementClass = React.JSX.ElementClass
-    type ElementType = React.JSX.ElementType
-    type IntrinsicElements = React.JSX.IntrinsicElements
-  }
 }
 
 declare global {

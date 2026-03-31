@@ -1,0 +1,49 @@
+---
+title: Concepts
+description: Core AEP building blocks and structure.
+icon: Shapes
+---
+
+## AEP model
+
+An AEP is a structured JSON document that encodes working execution context for an agent.
+
+Common sections:
+
+- `intent`: task objective and expected output
+- `constraints`: hard limits and project rules
+- `preferences`: style, implementation tendencies, tooling defaults
+- `workflow`: ordered steps for execution
+- `failure_traps`: known anti-patterns and things to avoid
+- `success_checks`: required checks before completion
+
+## Scope levels
+
+- **Task scope**: one-off effort or short initiative
+- **Project scope**: defaults for a repository/team project
+- **User scope**: personal preferences that survive projects
+
+## Why this works
+
+AEP reduces prompt drift. Instead of re-explaining context each session, agents begin with a tested operating envelope.
+
+## Minimal example
+
+```json
+{
+  "intent": "Ship a stable docs experience for AEP.",
+  "constraints": [
+    "Do not break existing routes",
+    "Prefer small, reviewable diffs"
+  ],
+  "workflow": [
+    "Inspect current state",
+    "Implement scoped edits",
+    "Run checks and verify routes"
+  ],
+  "success_checks": [
+    "No runtime errors",
+    "Docs routes return success"
+  ]
+}
+```

@@ -11,7 +11,6 @@ import type { RemarkAutoTypeTableOptions } from 'fumadocs-typescript'
 import type { ElementContent } from 'hast'
 import type { ShikiTransformer } from 'shiki'
 import { z } from 'zod'
-import { shikiConfig } from './src/lib/shiki'
 
 export const docs = defineDocs({
   docs: {
@@ -57,7 +56,6 @@ export const docs = defineDocs({
         generator: createGenerator({
           cache: createFileSystemGeneratorCache('.next/fumadocs-typescript'),
         }),
-        shiki: shikiConfig,
       }
       return applyMdxPreset({
         remarkStructureOptions: {

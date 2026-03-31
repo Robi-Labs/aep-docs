@@ -1,0 +1,327 @@
+---
+title: Getting Started
+description: Choose a path to set up AEP, then run your first save/apply loop.
+icon: Play
+---
+
+## Pick your setup option
+
+There are two ways to get AEP into your workflow. Choose the one that matches how your team adopts new tools.
+
+## Option A (auto): Install the Robi Labs skill, then generate AEP structure
+
+Use this when you want the fastest path with minimal manual file creation.
+
+### 1) Install
+
+Tell your agent:
+
+```text
+Install the Robi-Labs “aep” skill from Smithery for this project, then confirm it’s available.
+```
+
+Confirm install details at [Smithery skill page](https://smithery.ai/skills/Robi-Labs/aep).
+
+Or install directly for a specific agent using the Smithery CLI:
+
+<Accordions type="single" collapsible>
+  <Accordion value="claude-code" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="claude-code" /><span>Claude Code</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="claude-code" />
+      <span className="text-sm font-medium text-fd-foreground">Claude Code</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent claude-code
+    ```
+    <AgentInstallNotice agent="claude-code" />
+  </Accordion>
+  <Accordion value="codex" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="codex" /><span>Codex</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="codex" />
+      <span className="text-sm font-medium text-fd-foreground">Codex</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent codex
+    ```
+    <AgentInstallNotice agent="codex" />
+  </Accordion>
+  <Accordion value="openclaw" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="openclaw" /><span>OpenClaw</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="openclaw" />
+      <span className="text-sm font-medium text-fd-foreground">OpenClaw</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent openclaw
+    ```
+    <AgentInstallNotice agent="openclaw" />
+  </Accordion>
+  <Accordion value="cursor" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="cursor" /><span>Cursor</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="cursor" />
+      <span className="text-sm font-medium text-fd-foreground">Cursor</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent cursor
+    ```
+    <AgentInstallNotice agent="cursor" />
+  </Accordion>
+  <Accordion value="amp" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="amp" /><span>Amp</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="amp" />
+      <span className="text-sm font-medium text-fd-foreground">Amp</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent amp
+    ```
+    <AgentInstallNotice agent="amp" />
+  </Accordion>
+  <Accordion value="github-copilot" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="github-copilot" /><span>GitHub Copilot</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="github-copilot" />
+      <span className="text-sm font-medium text-fd-foreground">GitHub Copilot</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent github-copilot
+    ```
+    <AgentInstallNotice agent="github-copilot" />
+  </Accordion>
+  <Accordion value="gemini-cli" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="gemini-cli" /><span>Gemini CLI</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="gemini-cli" />
+      <span className="text-sm font-medium text-fd-foreground">Gemini CLI</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent gemini-cli
+    ```
+    <AgentInstallNotice agent="gemini-cli" />
+  </Accordion>
+  <Accordion value="kilo-code" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="kilo-code" /><span>Kilo Code</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="kilo-code" />
+      <span className="text-sm font-medium text-fd-foreground">Kilo Code</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent kilo-code
+    ```
+    <AgentInstallNotice agent="kilo-code" />
+  </Accordion>
+  <Accordion value="junie" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="junie" /><span>Junie</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="junie" />
+      <span className="text-sm font-medium text-fd-foreground">Junie</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent junie
+    ```
+    <AgentInstallNotice agent="junie" />
+  </Accordion>
+  <Accordion value="replit" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="replit" /><span>Replit</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="replit" />
+      <span className="text-sm font-medium text-fd-foreground">Replit</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent replit
+    ```
+    <AgentInstallNotice agent="replit" />
+  </Accordion>
+  <Accordion value="windsurf" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="windsurf" /><span>Windsurf</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="windsurf" />
+      <span className="text-sm font-medium text-fd-foreground">Windsurf</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent windsurf
+    ```
+    <AgentInstallNotice agent="windsurf" />
+  </Accordion>
+  <Accordion value="cline" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="cline" /><span>Cline</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="cline" />
+      <span className="text-sm font-medium text-fd-foreground">Cline</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent cline
+    ```
+    <AgentInstallNotice agent="cline" />
+  </Accordion>
+  <Accordion value="continue" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="continue" /><span>Continue</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="continue" />
+      <span className="text-sm font-medium text-fd-foreground">Continue</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent continue
+    ```
+    <AgentInstallNotice agent="continue" />
+  </Accordion>
+  <Accordion value="opencode" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="opencode" /><span>OpenCode</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="opencode" />
+      <span className="text-sm font-medium text-fd-foreground">OpenCode</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent opencode
+    ```
+    <AgentInstallNotice agent="opencode" />
+  </Accordion>
+  <Accordion value="openhands" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="openhands" /><span>OpenHands</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="openhands" />
+      <span className="text-sm font-medium text-fd-foreground">OpenHands</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent openhands
+    ```
+    <AgentInstallNotice agent="openhands" />
+  </Accordion>
+  <Accordion value="roo-code" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="roo-code" /><span>Roo Code</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="roo-code" />
+      <span className="text-sm font-medium text-fd-foreground">Roo Code</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent roo-code
+    ```
+    <AgentInstallNotice agent="roo-code" />
+  </Accordion>
+  <Accordion value="augment" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="augment" /><span>Augment</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="augment" />
+      <span className="text-sm font-medium text-fd-foreground">Augment</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent augment
+    ```
+    <AgentInstallNotice agent="augment" />
+  </Accordion>
+  <Accordion value="goose" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="goose" /><span>Goose</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="goose" />
+      <span className="text-sm font-medium text-fd-foreground">Goose</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent goose
+    ```
+    <AgentInstallNotice agent="goose" />
+  </Accordion>
+  <Accordion value="trae" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="trae" /><span>Trae</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="trae" />
+      <span className="text-sm font-medium text-fd-foreground">Trae</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent trae
+    ```
+    <AgentInstallNotice agent="trae" />
+  </Accordion>
+  <Accordion value="zencoder" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="zencoder" /><span>Zencoder</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="zencoder" />
+      <span className="text-sm font-medium text-fd-foreground">Zencoder</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent zencoder
+    ```
+    <AgentInstallNotice agent="zencoder" />
+  </Accordion>
+  <Accordion value="antigravity" title={<span className="inline-flex items-center gap-2"><AgentLogo agent="antigravity" /><span>Antigravity</span></span>}>
+    <div className="mb-2 flex items-center gap-2">
+      <AgentLogo agent="antigravity" />
+      <span className="text-sm font-medium text-fd-foreground">Antigravity</span>
+    </div>
+    ```bash
+    npx @smithery/cli@latest skill add Robi-Labs/aep --agent antigravity
+    ```
+    <AgentInstallNotice agent="antigravity" />
+  </Accordion>
+</Accordions>
+
+### 2) Prepare your project AEP structure
+
+Tell your agent to inspect the repo and create the minimal AEP files in agent-visible paths:
+
+```text
+Inspect this repository. Create a project-level AEP pack (and any required supporting files) so other tasks can “save/apply” immediately.
+Use the AEP spec from /docs/file-spec.
+Prefer agent-specific directories (e.g. .claude/, .codex/, .cursor/) when appropriate.
+```
+
+### 3) Run your first save/apply loop
+
+First, complete a small task successfully and capture what worked:
+
+```text
+Save this successful task as a task-level AEP pack with:
+- intent
+- constraints
+- workflow
+- failure_traps (from what went wrong or what you avoided)
+- success_checks (objective, verifiable)
+```
+
+Then apply it on the next similar task:
+
+```text
+Before implementation, apply the most relevant AEP pack for this task.
+For each workflow step, explain what you’re doing and how you’ll validate success checks.
+After completion, confirm which success checks passed and propose pack improvements.
+```
+
+## Option B (manual): Create AEP files yourself (or clone the starter pattern)
+
+Use this when you want full control over what’s added to your repo, or when your environment can’t install skills automatically.
+
+### 1) Create the project pack file
+
+Tell your agent (or do it yourself) to create your pack at a path that’s visible to the active agent.
+
+Example starting point:
+
+- create `.aep/project.aep.json`
+
+Use the structure from [AEP File Structure / Spec](/docs/file-spec).
+
+Minimal template:
+
+```json
+{
+  "intent": "Deliver scoped changes safely.",
+  "workflow": ["Inspect", "Implement", "Verify", "Report"],
+  "success_checks": ["Requested behavior works", "No new type errors"]
+}
+```
+
+### 2) (Optional) Add/Update agent instruction files
+
+Tell your agent to ensure your instruction files explicitly reference AEP usage:
+
+```text
+Inspect this repo for agent instruction files (e.g. AGENTS.md, CLAUDE.md, and any agent-specific instruction files).
+Update them so agents prioritize applying AEP before starting work, and so they save successful outcomes back into AEP packs.
+```
+
+### 3) Run your first save/apply loop
+
+Save a successful task:
+
+```text
+Save this successful task as a task-level AEP pack. Make success checks objective and easy to validate.
+If anything went wrong, convert it into failure_traps.
+```
+
+Apply the pack on the next task:
+
+```text
+Apply the most relevant AEP pack before implementation and follow its workflow steps.
+After finishing, report each success check result and propose updates to the pack.
+```
+
+## Verify it’s working
+
+After your first apply:
+
+- the agent loaded the pack before implementing
+- the workflow steps were followed in order
+- success checks were executed and reported
+- the output matches the intent (not just “it seems fine”)

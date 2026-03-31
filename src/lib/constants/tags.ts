@@ -15,11 +15,6 @@ export const tags: Tag[] = [
     value: '(index)',
   },
   {
-    name: 'API Reference',
-    description: 'Only results about the API reference',
-    value: 'api-reference',
-  },
-  {
     name: 'Changelog',
     description: 'Only results about the changelog',
     value: 'changelog',

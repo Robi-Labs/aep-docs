@@ -3,7 +3,7 @@ import { RssIcon } from 'lucide-react'
 import Image from 'next/image'
 import { ThemeToggle } from '@/components/theme-toggle'
 
-export const title = 'Starter Kit'
+export const title = 'AEP Docs'
 
 export const logo = (
   <>
@@ -29,7 +29,7 @@ export const linkItems: LinkItemType[] = [
   },
   {
     type: 'icon',
-    url: 'https://github.com/techwithanirudh/fumadocs-starter',
+    url: 'https://github.com/Robi-Labs/AEP',
     text: 'Github',
     icon: (
       <svg fill='currentColor' role='img' viewBox='0 0 24 24'>

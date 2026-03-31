@@ -23,10 +23,10 @@ const mono = Geist_Mono({
 
 export const metadata = createMetadata({
   title: {
-    template: '%s | Starter Kit',
-    default: 'Starter Kit',
+    template: '%s | AEP Docs',
+    default: 'AEP Docs',
   },
-  description: 'The Next.js framework for building documentation sites',
+  description: 'Agent Experience Pack documentation by Robi Labs.',
   metadataBase: baseUrl,
   alternates: {
     types: {

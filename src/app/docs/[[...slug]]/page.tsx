@@ -29,7 +29,19 @@ export default async function Page(
   props: PageProps<'/docs/[[...slug]]'>
 ): Promise<ReactElement> {
   const params = await props.params
-  const page = source.getPage(params.slug)
+  const slug = params.slug ?? []
+  const wantedPath = slug.length === 0 ? '/docs' : `/docs/${slug.join('/')}`
+  const byUrl = source.getPages().find((candidate) => {
+    if (candidate.url === wantedPath) return true
+    if (candidate.url === `/docs/(index)${slug.length ? `/${slug.join('/')}` : ''}`) return true
+    if (candidate.url === `${wantedPath}/index`) return true
+    return false
+  })
+  const page =
+    source.getPage(slug) ??
+    // Support starter content organized under `(index)` without exposing that segment in URLs.
+    source.getPage(['(index)', ...slug]) ??
+    byUrl
 
   if (!page) {
     return notFound()
@@ -151,7 +163,16 @@ export async function generateMetadata(
   props: PageProps<'/docs/[[...slug]]'>
 ): Promise<Metadata> {
   const { slug = [] } = await props.params
-  const page = source.getPage(slug)
+  const wantedPath = slug.length === 0 ? '/docs' : `/docs/${slug.join('/')}`
+  const page =
+    source.getPage(slug) ??
+    source.getPage(['(index)', ...slug]) ??
+    source.getPages().find((candidate) => {
+      if (candidate.url === wantedPath) return true
+      if (candidate.url === `/docs/(index)${slug.length ? `/${slug.join('/')}` : ''}`) return true
+      if (candidate.url === `${wantedPath}/index`) return true
+      return false
+    })
   if (!page) {
     return createMetadata({
       title: 'Not Found',

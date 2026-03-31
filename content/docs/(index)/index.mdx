@@ -1,54 +1,59 @@
 ---
 title: Introduction
-description: 'Welcome to your new documentation'
+description: What AEP is and why it exists.
 icon: Book
 ---
 
-## Getting Started
+## What is AEP?
 
-The first step to creating amazing documentation is setting up your editing environment.
+**Agent Experience Pack (AEP) is a structured, versionable context artifact that captures how successful AI-assisted work was done, so future work can start from validated practice instead of blank prompts.**
+
+In practical terms, AEP helps teams standardize:
+
+- expected outcomes
+- constraints and quality bars
+- execution sequence
+- failure conditions
+- completion checks
+
+## Why it exists
+
+Most AI tooling still behaves as if each session starts from zero. Teams repeatedly spend time re-explaining project rules, architecture choices, and validation expectations. That leads to:
+
+- variable quality between sessions
+- repeated onboarding overhead
+- avoidable regressions
+- weak traceability of "what worked"
+
+AEP solves this by persisting proven execution context in-repo, where it can be reused and improved over time.
+
+## High-level model
+
+1. Solve a real task with an AI agent.
+2. Capture successful behavior into an AEP file.
+3. Store it in agent-visible paths in the repository.
+4. Apply it to similar tasks.
+5. Refine it after each successful run.
+
+This creates a compounding loop: every good delivery improves the next starting point.
+
+## What AEP is not
+
+- It is **not** a replacement for prompts; it strengthens them.
+- It is **not** generic chat memory; it is explicit operational structure.
+- It is **not** a tool protocol; it defines execution behavior, not tool transport.
 
 <Cards cols={2}>
-  <Card title="Quickstart" icon={<PlayIcon />} href="/docs/quickstart">
-    Learn how to set up your docs for easy local development.
+  <Card title="Core Concepts" icon={<ShapesIcon />} href="/docs/core-concepts">
+    Understand the six building blocks of a robust AEP.
   </Card>
-  <Card title="Routing" icon={<FilesIcon />} href="/docs/essentials/routing">
-    Learn how to structure your .mdx files and folders to define the sidebar
-    layout in Fumadocs
+  <Card title="How AEP Works" icon={<WorkflowIcon />} href="/docs/how-it-works">
+    Follow the lifecycle from task execution to reuse.
   </Card>
-</Cards>
-
-## Make it yours
-
-Customize your documentation to reflect your brand and include meaningful content to maximize user engagement and conversions.
-
-<Cards cols={2}>
-  <Card
-    title="Customize Style"
-    icon={<PaletteIcon />}
-    href="https://fumadocs.dev/docs/ui/theme"
-  >
-    Customize your documentation by applying your brand colors and styles.
+  <Card title="File Spec" icon={<FileJsonIcon />} href="/docs/file-spec">
+    Learn the JSON structure and validation expectations.
   </Card>
-  <Card
-    title="Reference APIs"
-    icon={<WebhookIcon />}
-    href="/docs/features/openapi"
-  >
-    Auto-generate interactive endpoint docs straight from your OpenAPI spec.
-  </Card>
-  <Card
-    title="Add Components"
-    icon={<PuzzleIcon />}
-    href="https://fumadocs.dev/docs/ui/components"
-  >
-    Embed interactive elements and guides to improve user engagement.
-  </Card>
-  <Card
-    title="Get Inspiration"
-    icon={<SparklesIcon />}
-    href="https://fumadocs.dev/showcase"
-  >
-    Browse our showcase for creative ideas and best practices.
+  <Card title="Getting Started" icon={<PlayIcon />} href="/docs/getting-started">
+    Install and run your first save/apply workflow.
   </Card>
 </Cards>
